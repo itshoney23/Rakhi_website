@@ -1,0 +1,661 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #fff0f6;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 30px 20px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(255, 255, 255, 0.9) 0 3%,
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(255, 220, 235, 0.8) 0 4%,
+      transparent 22%
+    ),
+    linear-gradient(
+      135deg,
+      #ffd8e8 0%,
+      #fff3f8 48%,
+      #ffe3d5 100%
+    );
+}
+
+.screen::before {
+  content: "";
+
+  position: absolute;
+  inset: -20%;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(194, 24, 91, 0.12) 0 2px,
+      transparent 3px
+    );
+
+  background-size: 48px 48px;
+
+  animation: moveDots 18s linear infinite;
+
+  pointer-events: none;
+}
+
+.screen > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes moveDots {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(48px, 48px);
+  }
+}
+
+.flower {
+  font-size: clamp(70px, 14vw, 110px);
+
+  margin-bottom: 12px;
+
+  filter:
+    drop-shadow(
+      0 12px 20px rgba(194, 24, 91, 0.15)
+    );
+}
+
+.small-text {
+  color: #9b536f;
+
+  font-size: 15px;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 10px;
+}
+
+.screen h1 {
+  font-family: "Pacifico", cursive;
+
+  color: #b41458;
+
+  font-size: clamp(48px, 10vw, 88px);
+
+  line-height: 1.15;
+
+  margin-bottom: 12px;
+}
+
+.screen > p:not(.small-text):not(.hint) {
+  color: #70495a;
+
+  font-size: clamp(16px, 3vw, 21px);
+
+  max-width: 600px;
+
+  margin-bottom: 30px;
+}
+
+.main-button {
+  border: none;
+
+  padding: 15px 28px;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #c2185b,
+      #e44b83
+    );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 30px
+    rgba(194, 24, 91, 0.28);
+}
+
+.floating-heart {
+  position: absolute;
+
+  font-size: 28px;
+
+  animation:
+    floatHeart 4s ease-in-out infinite;
+}
+
+.heart-one {
+  top: 18%;
+  left: 13%;
+}
+
+.heart-two {
+  top: 28%;
+  right: 12%;
+
+  animation-delay: 1s;
+}
+
+.heart-three {
+  bottom: 18%;
+  left: 18%;
+
+  animation-delay: 2s;
+}
+
+@keyframes floatHeart {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-5deg);
+  }
+
+  50% {
+    transform:
+      translateY(-20px)
+      rotate(8deg);
+  }
+}
+
+/* Envelope */
+
+.envelope-screen {
+  gap: 10px;
+}
+
+.envelope {
+  position: relative;
+
+  width: min(90vw, 430px);
+
+  min-height: 300px;
+
+  margin: 18px 0;
+
+  border-radius: 18px;
+
+  background: #c84a73;
+
+  box-shadow:
+    0 25px 60px
+    rgba(99, 37, 61, 0.22),
+    0 5px 15px
+    rgba(99, 37, 61, 0.12);
+
+  overflow: hidden;
+}
+
+.envelope-top {
+  height: 105px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 52px;
+
+  background: #b93865;
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 0,
+      50% 100%
+    );
+}
+
+.envelope-paper {
+  min-height: 210px;
+
+  margin:
+    -1px
+    18px
+    18px;
+
+  padding:
+    38px
+    20px
+    30px;
+
+  border-radius: 12px;
+
+  background:
+    rgba(255, 249, 252, 0.98);
+
+  box-shadow:
+    0 5px 20px
+    rgba(70, 20, 40, 0.12);
+}
+
+.envelope-paper h2 {
+  font-family:
+    "DM Serif Display",
+    serif;
+
+  color: #a61b52;
+
+  font-size:
+    clamp(28px, 7vw, 40px);
+
+  margin-bottom: 12px;
+}
+
+.envelope-paper p {
+  color: #785465;
+
+  font-size: 15px;
+
+  margin-bottom: 25px;
+}
+
+.hint {
+  color: #9b536f;
+
+  font-size: 13px;
+}
+
+.big-emoji {
+  font-size: 85px;
+
+  margin-bottom: 15px;
+}
+
+.photo-placeholder {
+  width: min(90vw, 420px);
+
+  height: 220px;
+
+  margin-bottom: 25px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  border:
+    2px dashed
+    rgba(194, 24, 91, 0.35);
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.55);
+
+  color: #9b536f;
+}
+
+.photo-placeholder span {
+  font-size: 55px;
+}
+
+.photo-placeholder p {
+  margin: 0 !important;
+
+  font-size: 15px !important;
+}
+
+@media (max-width: 600px) {
+  .screen {
+    padding: 24px 16px;
+  }
+
+  .heart-one {
+    left: 6%;
+  }
+
+  .heart-two {
+    right: 6%;
+  }
+
+  .heart-three {
+    left: 8%;
+  }
+
+  .envelope {
+    min-height: 280px;
+  }
+}
+/* MEMORY SECTION */
+
+.memories-screen {
+  gap: 12px;
+}
+
+.memory-grid {
+  width: min(95vw, 1000px);
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 25px;
+
+  margin: 25px 0 35px;
+}
+
+.memory-card {
+  background: white;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 15px 40px
+    rgba(100, 30, 60, 0.14);
+
+  transition: 0.3s;
+}
+
+.memory-image {
+  width: 100%;
+
+  height: 180px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffd5e5,
+      #fff0f6
+    );
+
+  border-radius: 10px;
+
+  font-size: 70px;
+
+  margin-bottom: 15px;
+}
+
+.memory-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.memory-card h3 {
+  font-family:
+    "DM Serif Display",
+    serif;
+
+  color: #a61b52;
+
+  font-size: 24px;
+
+  margin-bottom: 7px;
+}
+
+.memory-card p {
+  color: #785465;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+/* QUIZ */
+
+.quiz-buttons {
+  display: flex;
+
+  gap: 18px;
+
+  margin-top: 20px;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+}
+
+.quiz-button {
+  border: none;
+
+  padding: 15px 22px;
+
+  border-radius: 50px;
+
+  background: white;
+
+  color: #b41458;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px
+    rgba(100, 30, 60, 0.12);
+}
+
+.quiz-result {
+  margin-top: 30px;
+
+  color: #b41458;
+
+  font-size: 22px;
+
+  font-weight: 600;
+}
+
+/* RAKHI */
+
+.rakhi-button {
+  width: 140px;
+
+  height: 140px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: white;
+
+  font-size: 75px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 15px 40px
+    rgba(194, 24, 91, 0.2);
+
+  margin-top: 25px;
+}
+
+/* LETTER */
+
+.letter {
+  width: min(92vw, 650px);
+
+  padding: 45px 35px;
+
+  background:
+    rgba(255, 255, 255, 0.94);
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 20px 60px
+    rgba(80, 25, 50, 0.16);
+}
+
+.letter-heart {
+  font-size: 55px;
+
+  margin-bottom: 15px;
+}
+
+.letter h1 {
+  font-size: clamp(35px, 7vw, 55px);
+
+  margin-bottom: 25px;
+}
+
+.letter p {
+  margin: 8px auto !important;
+
+  font-size: 16px !important;
+
+  line-height: 1.7;
+
+  max-width: 520px;
+}
+
+.letter strong {
+  display: block;
+
+  color: #a61b52;
+
+  font-size: 19px;
+
+  line-height: 1.6;
+
+  margin: 20px 0;
+}
+
+.love-text {
+  font-family: "Pacifico", cursive;
+
+  color: #c2185b !important;
+
+  font-size: 20px !important;
+
+  margin: 25px 0 !important;
+}
+
+/* FINAL */
+
+.final-screen h2 {
+  font-family:
+    "Pacifico",
+    cursive;
+
+  color: #c2185b;
+
+  font-size:
+    clamp(35px, 8vw, 65px);
+
+  margin-bottom: 15px;
+}
+
+.final-rakhi {
+  font-size: 100px;
+
+  margin-bottom: 15px;
+}
+
+.restart-button {
+  margin-top: 18px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #a61b52;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  text-decoration: underline;
+}
+
+.memory-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+  .memory-grid {
+    grid-template-columns: 1fr;
+
+    width: min(90vw, 420px);
+  }
+
+  .memory-image {
+    height: 160px;
+  }
+
+  .letter {
+    padding: 35px 20px;
+  }
+
+  .quiz-buttons {
+    flex-direction: column;
+
+    width: 85%;
+  }
+
+  .quiz-button {
+    width: 100%;
+  }
+}
